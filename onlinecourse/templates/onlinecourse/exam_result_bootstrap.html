@@ -1,55 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    {% load static %}
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-<body>
+{% extends "onlinecourse/assessment_base.html" %}
 
- <nav class="navbar navbar-light bg-light">
-    <div class="container-fluid">
-        <div class="navbar-header">
-              <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Home</a>
-        </div>
-        <ul class="nav navbar-nav navbar-right">
-            {% if user.is_authenticated %}
-            <li>
-                <a class="btn btn-link" href="#">{{ user.first_name }}({{ user.username }})</a>
-                <a class="btn btn-link" href="{% url 'onlinecourse:logout' %}">Logout</a>
-            </li>
-            {% else %}
-            <li>
-                <form class="form-inline" action="{% url 'onlinecourse:login' %}" method="post">
-                    {% csrf_token %}
-                    <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Username" name="username" >
-                        <input type="password" class="form-control" placeholder="Username" name="psw" >
-                        <button class="btn btn-primary" type="submit">Login</button>
-                        <a class="btn btn-link" href="{% url 'onlinecourse:registration' %}">Sign Up</a>
-                    </div>
-                </form>
-            </li>
-            {% endif %}
-        </ul>
-    </div>
-</nav>
+{% block title %}Exam results for {{ course.name }}{% endblock %}
 
-<div class="container-fluid">
-    {% if grade > 80 %}
-    <div class="alert alert-success">
-       <!--HINT Display passed info -->
-    </div>
+{% block content %}
+    <header class="mb-3">
+        <a href="{% url 'onlinecourse:course_details' course.pk %}">{{ course.name }}</a>
+        <h1 class="mt-2">Exam results</h1>
+        <p class="text-body-secondary mb-0">Attempt {{ submission.pk }} · {{ submission.submitted_at|date:"F j, Y" }}</p>
+    </header>
+
+    <div class="alert {% if passed %}alert-success{% else %}alert-warning{% endif %}">
+        {% if passed %}
+            <h2 class="h5">Congratulations! You passed the exam.</h2>
         {% else %}
-        <div class="alert alert-danger">
-            <!--HINT Display failed info -->
-        </div>
-        <a class="btn btn-link text-danger" href="{% url 'onlinecourse:course_details' course.id %}">Re-test</a>
+            <h2 class="h5">You can try again.</h2>
         {% endif %}
-        <div class="card-columns-vertical mt-1">
-        <h5 class="">Exam results</h5>
-            <!--HINT Display exam results-->
-        </div>
+        <p class="mb-0"><strong>Score: {{ score }}/{{ total }} ({{ grade|floatformat:"-1" }}%)</strong> · Pass mark {{ pass_percent }}%</p>
     </div>
-</body>
-</html>
+
+    <section aria-labelledby="review-heading">
+        <h2 id="review-heading" class="h5 mb-3">Answer review</h2>
+        {% for result in results %}
+            <article class="card mb-2">
+                <div class="card-body py-2">
+                    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                        <h3 class="h6 mb-1">{{ forloop.counter }}. {{ result.question.question_text }}</h3>
+                        <span class="badge text-bg-light border">{{ result.points }}/{{ result.question.grade }} points</span>
+                    </div>
+                    <ul class="list-unstyled mb-0 small">
+                        {% for answer in result.choices %}
+                            <li class="d-flex flex-wrap align-items-center gap-2 my-1">
+                                <span>{{ answer.choice.choice_text }}</span>
+                                {% if answer.selected %}<span class="badge text-bg-primary">Your answer</span>{% endif %}
+                                {% if answer.choice.is_correct %}<span class="badge text-bg-success">Correct answer</span>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </article>
+        {% empty %}<p>No questions are available for review.</p>{% endfor %}
+    </section>
+    <a class="btn btn-outline-primary mt-3" href="{% url 'onlinecourse:course_details' course.pk %}">
+        {% if passed %}Back to course{% else %}Retake exam{% endif %}
+    </a>
+{% endblock %}

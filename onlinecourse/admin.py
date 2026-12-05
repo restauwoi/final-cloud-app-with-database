@@ -1,30 +1,55 @@
-from django.contrib import admin
-# <HINT> Import any new Models here
-from .models import Course, Lesson, Instructor, Learner
+﻿from django.contrib import admin
 
-# <HINT> Register QuestionInline and ChoiceInline classes here
+from .models import Choice, Course, Instructor, Learner, Lesson, Question, Submission
 
 
 class LessonInline(admin.StackedInline):
     model = Lesson
-    extra = 5
+    extra = 1
 
 
-# Register your models here.
+class QuestionInline(admin.TabularInline):
+    model = Question
+    extra = 1
+    show_change_link = True
+
+
+class ChoiceInline(admin.TabularInline):
+    model = Choice
+    extra = 2
+
+
+@admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
     inlines = [LessonInline]
-    list_display = ('name', 'pub_date')
-    list_filter = ['pub_date']
-    search_fields = ['name', 'description']
+    list_display = ("name", "pub_date")
+    list_filter = ("pub_date",)
+    search_fields = ("name", "description")
 
 
+@admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
-    list_display = ['title']
+    inlines = [QuestionInline]
+    list_display = ("title", "course", "order")
+    list_filter = ("course",)
 
 
-# <HINT> Register Question and Choice models here
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    inlines = [ChoiceInline]
+    list_display = ("question_text", "lesson", "grade")
+    search_fields = ("question_text",)
 
-admin.site.register(Course, CourseAdmin)
-admin.site.register(Lesson, LessonAdmin)
+
+@admin.register(Submission)
+class SubmissionAdmin(admin.ModelAdmin):
+    list_display = ("id", "enrollment", "submitted_at")
+    readonly_fields = ("enrollment", "choices", "submitted_at")
+
+    def has_add_permission(self, request):
+        return False
+
+
+admin.site.register(Choice)
 admin.site.register(Instructor)
 admin.site.register(Learner)
