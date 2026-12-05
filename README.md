@@ -1,4 +1,4 @@
-﻿# OnlineCourse — Ujian Kursus Django
+# OnlineCourse — Ujian Kursus Django
 
 Proyek akhir IBM untuk menambahkan ujian dan penilaian ke aplikasi kursus daring. Pengelola dapat menambah soal dari halaman pelajaran dan mengedit pilihan jawaban dari halaman soal di Django Admin. Peserta yang sudah terdaftar pada kursus dapat menjawab soal dan melihat skor serta tinjauan jawaban.
 
@@ -22,4 +22,16 @@ python manage.py runserver
 
 Jalankan `python manage.py check` dan `python manage.py test` untuk memeriksa konfigurasi dan alur penilaian.
 
-[Jawaban dan tangkapan layar untuk pengumpulan](JAWABAN.md)
+## URL pengumpulan
+
+| Pertanyaan | Jenis jawaban | URL GitHub lengkap |
+| --- | --- | --- |
+| 1 | Salin URL | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/onlinecourse/models.py> |
+| 2 | Salin URL | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/onlinecourse/admin.py> |
+| 3 | Unduh PNG lalu unggah | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/evidence/03-admin-site.png> |
+| 4 | Salin URL | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/onlinecourse/templates/onlinecourse/course_details_bootstrap.html> |
+| 5 | Salin URL | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/onlinecourse/views.py> |
+| 6 | Salin URL | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/onlinecourse/urls.py> |
+| 7 | Unduh PNG lalu unggah | <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/evidence/07-final.png> |
+
+Panduan jawaban lengkap tersedia di <https://github.com/restauwoi/final-cloud-app-with-database/blob/master/JAWABAN.md>.
